@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11121a"><meta name="description" content="FOCUS FLOW — make room for the work that matters.">
+<title>FOCUS FLOW</title><link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard" aria-label="FOCUS FLOW home"><span class="brand-mark"><img src="/assets/icons/flowmark.svg" alt=""></span><span class="brand-name">focus<span>flow</span></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-page="dashboard"><img src="/assets/icons/flowmark.svg" alt=""><span>Overview</span></button>
+      <button class="nav-item" data-page="tasks"><img src="/assets/icons/task.svg" alt=""><span>My tasks</span><span class="nav-count" id="nav-task-count">0</span></button>
+      <button class="nav-item" data-page="focus"><img src="/assets/icons/focus.svg" alt=""><span>Focus mode</span></button>
+      <button class="nav-item" data-page="calendar"><img src="/assets/icons/calendar.svg" alt=""><span>Calendar</span></button>
+      <button class="nav-item" data-page="insights"><img src="/assets/icons/analytics.svg" alt=""><span>Insights</span></button>
+    </nav>
+    <div class="workspace-label second-label">PERSONAL</div>
+    <nav class="primary-nav" aria-label="Personal tools">
+      <button class="nav-item" data-page="dates"><img src="/assets/icons/date.svg" alt=""><span>My dates</span></button>
+      <button class="nav-item" data-page="blocking"><img src="/assets/icons/shield.svg" alt=""><span>App &amp; web blocks</span></button>
+      <button class="nav-item" data-page="notifications"><img src="/assets/icons/bell.svg" alt=""><span>Notifications</span></button>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <div class="mini-focus"><div class="mini-orbit"><img src="/assets/icons/focus.svg" alt=""></div><div><strong>Make space to focus</strong><p>A little progress adds up.</p></div><button class="mini-start" data-go="focus" aria-label="Open focus mode">↗</button></div>
+    <button class="nav-item settings-link" data-page="settings"><img src="/assets/icons/settings.svg" alt=""><span>Settings</span></button>
+    <div class="powered">powered by <strong>nexo</strong></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><div class="crumb"><span class="crumb-dot"></span><span>YOUR PERSONAL WORKSPACE</span></div><div class="top-actions"><span id="live-date" class="top-date"></span><button class="icon-button" id="theme-cycle" title="Change theme" aria-label="Change theme">◐</button><button class="avatar" title="Personal workspace">N</button></div></header>
+    <div id="view" class="view"></div>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="task-dialog" class="dialog"><form id="task-form" method="dialog"><div class="dialog-head"><div><span class="eyebrow">A SMALL NEXT STEP</span><h2 id="task-dialog-title">Add a task</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div><label>Task title<input name="title" required maxlength="240" placeholder="What needs your attention?"></label><label>Description<textarea name="description" rows="3" placeholder="Add a little context…"></textarea></label><div class="form-row"><label>Schedule<select name="day_choice"><option value="today">Today</option><option value="tomorrow">Tomorrow</option><option value="day-after">Day after tomorrow</option></select></label><label>Priority<select name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label></div><div class="form-row"><label>Category<input name="category" value="Personal" maxlength="80"></label><label>Estimate (minutes)<input name="estimated_minutes" type="number" min="1" max="10080" placeholder="Optional"></label></div><div class="form-row"><label>Start time (Windows local time)<input name="start_time" type="time"></label><label>End time<input name="end_time" type="time"></label></div><div class="dialog-actions"><button class="button ghost" value="cancel">Cancel</button><button class="button primary" id="task-save" value="default">Save task <span>↗</span></button></div></form></dialog>
+<dialog id="date-dialog" class="dialog"><form id="date-form" method="dialog"><div class="dialog-head"><div><span class="eyebrow">MARK THE MOMENT</span><h2>Add an important date</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div><label>Event name<input name="title" required maxlength="180" placeholder="A day to remember"></label><div class="form-row"><label>Date<input type="date" name="event_date" required></label><label>Type<input name="kind" value="Personal" maxlength="80"></label></div><label>Notes<textarea name="notes" rows="2" placeholder="Optional note"></textarea></label><label class="check-label"><input type="checkbox" name="annual"> Repeat yearly</label><div class="dialog-actions"><button class="button ghost" value="cancel">Cancel</button><button class="button primary" value="default">Save date <span>↗</span></button></div></form></dialog>
+<script src="/assets/app.js" defer></script>
+</body></html>
